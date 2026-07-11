@@ -1,0 +1,1078 @@
+/* ۱. ریست کردن تنظیمات پیش‌فرض مرورگر */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ۲. تنظیمات پایه بدنه سایت (Visual DNA: تیره و مینیمال) */
+body {
+    background-color: #0A0A0A; /* مشکی عمیق */
+    color: #F5F5F7; /* سفید نرم به سبک اپل */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ۳. استایل هدر سایت */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 10%;
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px); /* افکت شیشه‌ای مات */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    color: #A1A1A6; /* خاکستری مات برای حالت عادی */
+    text-decoration: none;
+    margin-right: 30px;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #F5F5F7; /* روشن شدن در حالت هاور */
+}
+
+/* ۴. استایل دکمه‌های اکشن */
+.btn-cta {
+    background-color: #F5F5F7;
+    color: #0A0A0A !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #F5F5F7;
+    color: #0A0A0A;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-top: 40px;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.03); /* افکت بزرگ‌نمایی بسیار ملایم */
+}
+
+/* ۵. بخش اصلی و قهرمان سایت (Hero Section با جلوه‌های ویژه) */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    position: relative;
+    background: #050505;
+    overflow: hidden;
+}
+
+/* هاله نوری متحرک و داینامیک هوش مصنوعی در پس‌زمینه */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 113, 227, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: ambientLight 8s infinite alternate ease-in-out;
+}
+
+.hero .container {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-tagline {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #0071E3; 
+    margin-bottom: 25px;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(0, 113, 227, 0.6); /* افکت نئونی تگ‌لاین */
+}
+
+.hero h1 {
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+    background: linear-gradient(to right, #FFFFFF, #A1A1A6); /* گرادینت لوکس روی متن تیتر */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+    font-size: 19px;
+    color: #A1A1A6;
+    max-width: 630px;
+    border-right: 2px solid #0071E3; /* خط عمودی دیزاینر در سمت راست متن */
+    padding-right: 15px;
+}
+
+/* انیمیشن برای حرکت ملایم هاله نوری در پس‌زمینه */
+@keyframes ambientLight {
+    0% { transform: translate(-30%, -20%) scale(1); }
+    100% { transform: translate(10%, 10%) scale(1.2); }
+}
+
+.hero-sub {
+    font-size: 18px;
+    color: #A1A1A6;
+    max-width: 600px;
+}/* ۶. بخش خدمات و کارت‌های انیمیشنی */
+.services-section {
+    padding: 120px 10%;
+    background-color: #0A0A0A;
+}
+
+.section-title {
+    margin-bottom: 60px;
+    text-align: right;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.section-title p {
+    color: #A1A1A6;
+    font-size: 16px;
+}
+
+/* چیدمان سه ستونه کارت‌ها */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* استایل آپدیت شده کارت‌ها با انیمیشن ورود */
+.service-card {
+    background-color: #121212;
+    border: 1px solid #1C1C1E;
+    padding: 40px;
+    border-radius: 16px;
+    opacity: 0; /* ابتدا پنهان برای انیمیشن ورود */
+    transform: translateY(30px); /* کمی پایین‌تر قرار گرفتن */
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; /* انیمیشن نرم اپل استایل */
+    transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* تاخیر در اجرای انیمیشن کارت‌ها برای ایجاد حرکت ریتمیک و پله‌پله */
+.services-grid .service-card:nth-child(1) { animation-delay: 0.2s; }
+.services-grid .service-card:nth-child(2) { animation-delay: 0.4s; }
+.services-grid .service-card:nth-child(3) { animation-delay: 0.6s; }
+
+/* افکت هاور پریمیوم با سایه نوری آبی الکتریک */
+.service-card:hover {
+    border-color: #0071E3; /* تغییر رنگ بوردر به آبی برند */
+    transform: translateY(-8px); /* بلند شدن کارت */
+    box-shadow: 0 20px 40px rgba(0, 113, 227, 0.15); /* هاله نوری آبی و بسیار ملایم */
+}
+
+/* تعریف انیمیشن ورود از پایین به بالا */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}/* ۷. بخش فرآیند کاری (Timeline) */
+.process-section {
+    padding: 120px 10%;
+    background-color: #0A0A0A;
+    border-top: 1px solid #1C1C1E; /* یک خط جداکننده بسیار کم‌رنگ */
+}
+
+.process-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.process-step {
+    position: relative;
+    padding-top: 20px;
+}
+
+/* استایل اعداد بزرگ و مات بالای هر مرحله */
+.step-number {
+    font-size: 44px;
+    font-weight: 600;
+    color: #1C1C1E; /* خاکستری بسیار تیره که در پس‌زمینه محو باشد */
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.process-step h4 {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.process-step p {
+    font-size: 13px;
+    color: #A1A1A6;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* افکت هاور روی مراحل فرآیند */
+.process-step:hover .step-number {
+    color: #0071E3; /* روشن شدن عدد به رنگ آبی برند هنگام هاور */
+}/* ۸. بخش فرم دیسکاوری و فوتور نهایی */
+.discovery-section {
+    padding: 140px 10% 40px 10%;
+    background-color: #0A0A0A;
+    border-top: 1px solid #1C1C1E;
+    text-align: center;
+}
+
+.discovery-container {
+    max-width: 600px;
+    margin: 0 auto 100px auto;
+}
+
+.discovery-container h2 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.discovery-container p {
+    color: #A1A1A6;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+/* استایل مینیمال فرم */
+.discovery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.discovery-form input {
+    background-color: #121212;
+    border: 1px solid #1C1C1E;
+    padding: 18px;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    text-align: right;
+}
+
+.discovery-form input:focus {
+    border-color: #0071E3; /* تغییر رنگ مرز به آبی برند در حالت کلیک */
+    background-color: #161618;
+}
+
+/* استایل دکمه ارسال فرم */
+.btn-submit {
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #F5F5F7;
+    transform: scale(1.02);
+}
+
+/* استایل متن فوتور انتهای صفحه */
+.site-footer {
+    border-top: 1px solid #1C1C1E;
+    padding-top: 40px;
+}
+
+.site-footer p {
+    font-size: 12px;
+    color: #424245;
+}/* استایل باکس نگه‌دارنده تصویر در بخش فرآیند */
+.step-image-wrapper {
+    width: 100%;
+    height: 140px; /* ارتفاع متناسب برای گرید ۵ ستونه */
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid #1C1C1E;
+}
+
+/* استایل خود تصویر مراحل */
+.step-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(60%); /* کاملاً سیاه و سفید و تیره برای حس مینیمال */
+    transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* افکت هاور: وقتی روی هر مرحله می‌روی تصویر زنده و کمی زوم می‌شود */
+.process-step:hover .step-image-wrapper img {
+    filter: grayscale(0%) brightness(90%); /* زنده شدن رنگ‌ها */
+    transform: scale(1.05); /* زوم ملایم */
+}
+
+/* آپدیت چیدمان گرید برای هم‌تراز شدن تصاویر و متن‌ها */
+.process-timeline {
+    align-items: start;
+}/* استایل باکس نگه‌دارنده تصویر داخل کارت خدمات */
+.card-image-wrapper {
+    width: 100%;
+    height: 200px; /* ارتفاع مشخص برای آرت‌ورک */
+    border-radius: 12px;
+    overflow: hidden; /* پنهان کردن بیرون‌زدگی تصویر هنگام زوم */
+    margin-bottom: 24px;
+    border: 1px solid #1C1C1E;
+}
+
+/* استایل خودِ تصویر */
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* فیت شدن تصویر بدون دفرمه شدن */
+    filter: grayscale(40%) brightness(80%); /* تم تیره و سینمایی به سبک اپل */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+}
+
+/* افکت زوم و زنده شدن رنگ تصویر هنگام هاور کردن روی کارت */
+.service-card:hover .card-image-wrapper img {
+    transform: scale(1.08); /* زوم شدن نرم تصویر */
+    filter: grayscale(0%) brightness(100%); /* زنده شدن کامل رنگ‌ها */
+}/* ۷. بخش درباره ما (About Section) */
+.about-section {
+    padding: 100px 10%;
+    background: #050505;
+    position: relative;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #0071E3;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+}
+
+.about-content p {
+    font-size: 18px;
+    color: #A1A1A6;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.about-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.meta-item h4 {
+    font-size: 16px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.meta-item p {
+    font-size: 15px;
+    color: #86868B;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* ۸. بخش چرا کریتیو AI؟ (Why Section) */
+/* ۸. بخش چرا کریتیو AI؟ (Why Section) */
+.why-section {
+    padding: 100px 10%;
+    background: #000000;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* چیدمان ۴ ستونه دسکتاپ */
+    gap: 24px;
+    margin-top: 50px;
+}
+
+/* استایل پایه کارت‌های مزیت رقابتی */
+.why-card {
+    background: #0D0D0E;
+    border: 1px solid #1C1C1E;
+    padding: 32px 24px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    /* انیمیشن بسیار نرم و روان به سبک سایت‌های اپل */
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease, 
+                background 0.4s ease;
+}
+
+/* جلوه‌های ویژه هنگام حرکت موس روی کارت‌ها (Hover Effect) */
+.why-card:hover {
+    transform: translateY(-8px); /* بالا آمدن نرم کارت */
+    background: #121214; /* روشن‌تر شدن ملایم پس‌زمینه کارت */
+    border-color: #0071E3; /* تغییر رنگ مرز کارت به آبی الکتریک و لوکس */
+    /* ایجاد هاله نوری درخشان زیر کارت */
+    box-shadow: 0 20px 40px rgba(0, 113, 227, 0.15); 
+}
+
+/* استایل آیکون‌ها */
+.why-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* افکت زنده شدن و تکان جذاب آیکون‌ها هنگام هاور */
+.why-card:hover .why-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.why-card h4 {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.why-card p {
+    font-size: 14px;
+    color: #86868B;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ۱۰. واکنش‌گرایی (Responsive) برای موبایل و تبلت */
+@media (max-width: 1200px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr); /* دو ستونه شدن در مانیتورهای کوچک‌تر */
+    }
+}
+
+@media (max-width: 992px) {
+    .services-grid, .process-timeline {
+        grid-template-columns: repeat(2, 1fr); /* دو ستونه شدن خدمات و فرآیند */
+    }
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-meta {
+        grid-template-columns: 1fr; /* تک ستونه شدن ماموریت و چشم‌انداز */
+        gap: 24px;
+    }
+    .services-grid, .process-timeline, .why-grid {
+        grid-template-columns: 1fr; /* تک ستونه شدن تمام گریدها در موبایل */
+        gap: 20px;
+    }
+    .nav-links, .btn-discovery {
+        display: none;
+    }
+    .discovery-form input {
+        text-align: center;
+    }
+    .about-content h2 {
+        font-size: 28px;
+    }
+}/* ۹. بخش نمونه‌کارها (Portfolio Section) */
+.portfolio-section {
+    padding: 100px 10%;
+    background: #050505;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* چیدمان ۳ ستونه لوکس دسکتاپ */
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.portfolio-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0D0D0E;
+    border: 1px solid #1C1C1E;
+}
+
+.portfolio-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px; /* ارتفاع مشخص برای نمایش بهتر کاورها */
+    cursor: pointer;
+}
+
+.portfolio-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* لایه تاریک‌کننده روی عکس هنگام هاور */
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* چسباندن متن‌ها به پایین باکس */
+    opacity: 0; /* در حالت عادی مخفی است */
+    transition: opacity 0.4s ease;
+}
+
+/* جابه‌جایی و انیمیشن محتوای داخل اورلی */
+.portfolio-overlay .portfolio-category {
+    font-size: 12px;
+    color: #0071E3;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.portfolio-overlay h4 {
+    font-size: 22px;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    font-weight: 600;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) 0.05s;
+}
+
+.portfolio-overlay p {
+    font-size: 14px;
+    color: #A1A1A6;
+    line-height: 1.5;
+    margin-bottom: 0;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+}
+
+/* اکشن‌های حالت هاور (Hover Effects) */
+.portfolio-item:hover .portfolio-image-wrapper img {
+    transform: scale(1.06); /* زوم ملایم و سینمایی عکس */
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1; /* ظاهر شدن لایه تاریک */
+}
+
+.portfolio-item:hover .portfolio-overlay .portfolio-category,
+.portfolio-item:hover .portfolio-overlay h4,
+.portfolio-item:hover .portfolio-overlay p {
+    transform: translateY(0); /* بالا آمدن و نشستن متن‌ها در جای خودشان */
+}
+
+/* اضافه کردن کدهای ریسپانسیو پورتفولیو به بخش مدیا کوئری */
+@media (max-width: 992px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr); /* دو ستونه شدن در تبلت */
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* تک ستونه شدن در موبایل */
+    }
+    .portfolio-image-wrapper {
+        height: 320px;
+    }
+}/* ۱۰. بخش سوالات متداول (FAQ Section) */
+.faq-section {
+    padding: 100px 10%;
+    background: #000000;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 50px auto 0;
+}
+
+.faq-item {
+    border-bottom: 1px solid #1C1C1E;
+    padding: 24px 0;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.faq-question h4 {
+    font-size: 18px;
+    color: #FFFFFF;
+    font-weight: 500;
+    margin: 0;
+}
+
+.faq-toggle {
+    font-size: 24px;
+    color: #86868B;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* افکت هاور روی سوال */
+.faq-question:hover h4 {
+    color: #0071E3;
+}
+.faq-question:hover .faq-toggle {
+    color: #0071E3;
+}
+
+/* بخش پاسخ (در حالت عادی بسته است) */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1), padding 0.3s ease;
+    padding-left: 40px;
+}
+
+.faq-answer p {
+    font-size: 15px;
+    color: #86868B;
+    line-height: 1.7;
+    margin: 0;
+    padding-top: 16px;
+}
+
+/* کلاس‌های فعال برای انیمیشن جاوااسکریپت */
+.faq-item.active .faq-answer {
+    max-height: 200px; /* باز شدن پاسخ */
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(45deg); /* تبدیل علامت + به ضربدر */
+    color: #0071E3;
+}/* ۱۱. بخش تجربه دیسکاوری چندمرحله‌ای */
+.discovery-section {
+    padding: 100px 10%;
+    background: #050505;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.discovery-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* استایل پروگرس‌بار */
+.discovery-progress-container {
+    margin-bottom: 40px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #1C1C1E;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0071E3, #00BFFF);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.progress-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #86868B;
+}
+
+#progressText {
+    color: #0071E3;
+}
+
+/* انیمیشن و وضعیت استپ‌ها */
+.discovery-form-wrapper {
+    background: #0D0D0E;
+    border: 1px solid #1C1C1E;
+    padding: 40px;
+    border-radius: 24px;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.form-step {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-step.step-active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.form-step h3 {
+    font-size: 20px;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.discovery-form-wrapper input[type="text"],
+.discovery-form-wrapper input[type="email"],
+.discovery-form-wrapper input[type="tel"],
+.discovery-form-wrapper textarea {
+    width: 100%;
+    background: #1C1C1E;
+    border: 1px solid #2C2C2E;
+    color: #FFFFFF;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.discovery-form-wrapper input:focus,
+.discovery-form-wrapper textarea:focus {
+    border-color: #0071E3;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* دکمه‌های ناوبری فرم */
+.form-navigation {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 40px;
+    border-top: 1px solid #1C1C1E;
+    padding-top: 24px;
+}
+
+.form-navigation button {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #0071E3;
+    color: #FFFFFF;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #0077ED;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #86868B;
+    border: 1px solid #2C2C2E;
+}
+
+.btn-secondary:hover {
+    color: #FFFFFF;
+    border-color: #48484A;
+}
+
+@media (max-width: 768px) {
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+    .discovery-form-wrapper {
+        padding: 24px;
+    }
+}/* ۱۲. بخش لایه اعتماد (Trust Layer) */
+.trust-section {
+    padding: 100px 10%;
+    background: #000000;
+    border-bottom: 1px solid #1C1C1E;
+}
+
+.trust-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.trust-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.trust-tag {
+    color: #0071E3;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.trust-header h2 {
+    font-size: 36px;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.trust-item {
+    background: transparent;
+    border-left: 1px solid #1C1C1E;
+    padding-left: 24px;
+    transition: border-color 0.3s ease;
+}
+
+.trust-item:hover {
+    border-color: #0071E3;
+}
+
+.trust-icon-wrapper {
+    margin-bottom: 16px;
+}
+
+.trust-content h4 {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.trust-content p {
+    font-size: 14px;
+    color: #86868B;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ریسپانسیو بخش اعتماد */
+@media (max-width: 992px) {
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+    .trust-item {
+        border-left: none;
+        border-bottom: 1px solid #1C1C1E;
+        padding-left: 0;
+        padding-bottom: 24px;
+    }
+}/* ۱۳. استایل‌های کیس استدی و مدال */
+.btn-case-study {
+    margin-top: 15px;
+    padding: 8px 18px;
+    background: #0071E3;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-case-study:hover {
+    background: #0077ED;
+}
+
+/* لایه پس‌زمینه پاپ‌آپ */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* باکس اصلی محتوا */
+.modal-content {
+    background: #0D0D0E;
+    border: 1px solid #1C1C1E;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    border-radius: 24px;
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    color: #86868B;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #FFFFFF;
+}
+
+/* استایل‌دهی داخل کیس‌استدی */
+.cs-header {
+    border-bottom: 1px solid #1C1C1E;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.cs-header h3 { font-size: 28px; color: #fff; margin-bottom: 5px; }
+.cs-header span { color: #0071E3; font-size: 14px; font-weight: 500; }
+
+.cs-section {
+    margin-bottom: 20px;
+}
+
+.cs-section h5 {
+    font-size: 16px;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cs-section h5::before {
+    content: "↓";
+    color: #0071E3;
+}
+
+.cs-section p {
+    font-size: 14px;
+    color: #86868B;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.cs-techs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.tech-tag {
+    background: #1C1C1E;
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+}
